@@ -186,3 +186,28 @@ with **2 × M4 × 16 pan heads + nyloc nuts through 2 vertical slots** at ±34 m
 * Interference: no new pairs at either end of the travel. The T200s sit 5 mm further out, so the clearance to the board went 5 → 10 mm and to the legs 17 → 22 mm.
 * Hardware: **M3 × 10 flat heads** for T200-to-adapter. The 12 mm screw in the CAD runs 1.55 mm past the T200 insert.
 * Mass: 11.050 → **11.235 kg** (+184 g, about 125 g in water). That uses up the +0.9 % reserve, so the lead should go from 0.72 to about **0.58 kg** (in CAD or at the pool).
+
+## 2026-12-01: d8, lid split into plate + pads
+
+**Question:** can the machined lid (4 mm plate + 6 mm latch keeper pads cut from 10 mm stock) be modelled as two separate parts?
+
+**Method:** I rebuilt the lid as two new parts in the old lid's coordinate system using the SolidWorks API.
+- ELECTRONICS-BAY-LID-PLATE: a 316 × 182 × 4 mm plate with R8 corners and 16 Ø3.3 hole stubs, 2 mm deep.
+- ELECTRONICS-BAY-LID-PADS: 8 pads, each 6 mm tall, with Ø3.3 holes through them.
+
+I swapped the plate in with ReplaceComponents2. The pads part is mated to the plate with its 3 planes. I rebuilt the box-wall mates and latch mates. The three latch and screw linear patterns had used a lid edge as their direction, so I re-pointed them to the plate edge.
+
+**Result:**
+
+| Part | Mass |
+|---|---|
+| Plate | 0.6152 kg |
+| Pads | 0.0964 kg |
+| Plate + pads | 0.7116 kg (same as the old lid; volume matches to 1e-6) |
+
+- Mate and feature errors: 0.
+- Latches and screws: unmoved.
+- Interference check: no new interferences. Latch-11 overlapping the lid by about 84 mm³ was already there before this change.
+- TOP-ASSY mass: still 11.2347 kg.
+
+**Decision:** the pads are now their own part. How they attach to the plate (weld, bond or machined as one) is still open. Hole geometry is unchanged: Ø3.3 through each pad, plus 2 mm into the plate.
