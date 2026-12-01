@@ -231,3 +231,18 @@ I swapped the plate in with ReplaceComponents2. The pads part is mated to the pl
 | Mass | −0.8 g; TOP-ASSY is now 11.2339 kg |
 
 The aft latch keeper now overhangs its pad by 2.5 mm, the same as the fore keeper does.
+
+## 2026-12-01: d10, plain lid plate and latch screw length
+
+**Change:** I removed the 16 Ø3.3 × 2 mm hole stubs from the lid plate, so it is now a plain 316 × 182 × 4 mm plate with R8 corners. The pads were re-mated to the plate planes and did not move. The plate gained 0.73 g, and TOP-ASSY is now 11.2347 kg. Mate errors and interferences are unchanged.
+
+**Screw stack, as measured in CAD:**
+
+| Layer | Thickness |
+|---|---|
+| Latch keeper flange | 2.0 mm (Ø4.5 hole) |
+| Pad | 6.0 mm |
+
+An M4 × 8 pan head therefore ends exactly at the plate, with 0.0 mm of clearance. With the stubs gone, it would bottom on the bonded plate and load the bond.
+
+**Decision:** use M4 × 8 pan heads with one M4 flat washer (0.8 mm) under each head. That leaves 5.2 mm of thread engaged and 0.8 mm of tip clearance. Tap the pads all the way through before bonding.
