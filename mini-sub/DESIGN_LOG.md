@@ -211,3 +211,23 @@ I swapped the plate in with ReplaceComponents2. The pads part is mated to the pl
 - TOP-ASSY mass: still 11.2347 kg.
 
 **Decision:** the pads are now their own part. How they attach to the plate (weld, bond or machined as one) is still open. Hole geometry is unchanged: Ø3.3 through each pad, plus 2 mm into the plate.
+
+## 2026-12-01: d9, one pad part used 8 times
+
+**Why:** the plate and the pads will be made separately and then bonded, so one standard pad part is simpler to make and makes the BOM cleaner.
+
+**Change:**
+- LID-LATCH-PAD is a 20 × 38 × 6 mm 5052-H32 pad, 11.95 g. It has two Ø3.3 holes through it with M4 × 0.7 cosmetic threads, 7 and 22 mm from the inner end.
+- The pad is placed 8 times. Each one is mated with its bottom on the plate top and its inner hole concentric with the plate hole stub.
+- The aft pad was 40.5 mm long and is now 38 mm. Its holes did not move.
+
+**Result:**
+
+| Check | Result |
+|---|---|
+| Mate and feature errors | 0 |
+| Latches and screws | unmoved |
+| Interference | unchanged |
+| Mass | −0.8 g; TOP-ASSY is now 11.2339 kg |
+
+The aft latch keeper now overhangs its pad by 2.5 mm, the same as the fore keeper does.
