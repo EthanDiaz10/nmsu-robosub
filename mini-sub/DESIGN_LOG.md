@@ -246,3 +246,18 @@ The aft latch keeper now overhangs its pad by 2.5 mm, the same as the fore keepe
 An M4 × 8 pan head therefore ends exactly at the plate, with 0.0 mm of clearance. With the stubs gone, it would bottom on the bonded plate and load the bond.
 
 **Decision:** use M4 × 8 pan heads with one M4 flat washer (0.8 mm) under each head. That leaves 5.2 mm of thread engaged and 0.8 mm of tip clearance. Tap the pads all the way through before bonding.
+
+## 2026-12-02: d14, ballast bars resized to stock lead sheet
+
+**Change:** each bar is now cut from 1/4 in (6.35 mm) lead sheet, 1.750 × 3.625 in (44.45 × 92.1 mm). Before, it was 6.68 × 44.3 × 112 mm. The holes did not move, and the length came off the free (forward) end. I also gave the part a material at real lead density, 11.34 g/cm³ (SolidWorks "Pure Lead" is 11.0).
+
+**Result:**
+
+| | Before | After |
+|---|---|---|
+| Ballast, both bars | 0.72 kg | 0.58 kg (the post-adapter target) |
+| TOP-ASSY mass | 11.235 kg | 11.094 kg |
+| TOP-ASSY CG | — | 1.8 mm aft, 1.2 mm up |
+| Lead centroid | — | 10 mm aft |
+
+**Watch:** moving the lead centroid 10 mm aft undoes most of the earlier forward ballast shift. Check pitch trim at the pool test. Add trim mass at the front, or move the bracket holes forward in a later revision.
