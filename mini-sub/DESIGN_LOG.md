@@ -186,3 +186,78 @@ with **2 × M4 × 16 pan heads + nyloc nuts through 2 vertical slots** at ±34 m
 * Interference: no new pairs at either end of the travel. The T200s sit 5 mm further out, so the clearance to the board went 5 → 10 mm and to the legs 17 → 22 mm.
 * Hardware: **M3 × 10 flat heads** for T200-to-adapter. The 12 mm screw in the CAD runs 1.55 mm past the T200 insert.
 * Mass: 11.050 → **11.235 kg** (+184 g, about 125 g in water). That uses up the +0.9 % reserve, so the lead should go from 0.72 to about **0.58 kg** (in CAD or at the pool).
+
+## 2026-12-01: d8, lid split into plate + pads
+
+**Question:** can the machined lid (4 mm plate + 6 mm latch keeper pads cut from 10 mm stock) be modelled as two separate parts?
+
+**Method:** I rebuilt the lid as two new parts in the old lid's coordinate system using the SolidWorks API.
+- ELECTRONICS-BAY-LID-PLATE: a 316 × 182 × 4 mm plate with R8 corners and 16 Ø3.3 hole stubs, 2 mm deep.
+- ELECTRONICS-BAY-LID-PADS: 8 pads, each 6 mm tall, with Ø3.3 holes through them.
+
+I swapped the plate in with ReplaceComponents2. The pads part is mated to the plate with its 3 planes. I rebuilt the box-wall mates and latch mates. The three latch and screw linear patterns had used a lid edge as their direction, so I re-pointed them to the plate edge.
+
+**Result:**
+
+| Part | Mass |
+|---|---|
+| Plate | 0.6152 kg |
+| Pads | 0.0964 kg |
+| Plate + pads | 0.7116 kg (same as the old lid; volume matches to 1e-6) |
+
+- Mate and feature errors: 0.
+- Latches and screws: unmoved.
+- Interference check: no new interferences. Latch-11 overlapping the lid by about 84 mm³ was already there before this change.
+- TOP-ASSY mass: still 11.2347 kg.
+
+**Decision:** the pads are now their own part. How they attach to the plate (weld, bond or machined as one) is still open. Hole geometry is unchanged: Ø3.3 through each pad, plus 2 mm into the plate.
+
+## 2026-12-01: d9, one pad part used 8 times
+
+**Why:** the plate and the pads will be made separately and then bonded, so one standard pad part is simpler to make and makes the BOM cleaner.
+
+**Change:**
+- LID-LATCH-PAD is a 20 × 38 × 6 mm 5052-H32 pad, 11.95 g. It has two Ø3.3 holes through it with M4 × 0.7 cosmetic threads, 7 and 22 mm from the inner end.
+- The pad is placed 8 times. Each one is mated with its bottom on the plate top and its inner hole concentric with the plate hole stub.
+- The aft pad was 40.5 mm long and is now 38 mm. Its holes did not move.
+
+**Result:**
+
+| Check | Result |
+|---|---|
+| Mate and feature errors | 0 |
+| Latches and screws | unmoved |
+| Interference | unchanged |
+| Mass | −0.8 g; TOP-ASSY is now 11.2339 kg |
+
+The aft latch keeper now overhangs its pad by 2.5 mm, the same as the fore keeper does.
+
+## 2026-12-01: d10, plain lid plate and latch screw length
+
+**Change:** I removed the 16 Ø3.3 × 2 mm hole stubs from the lid plate, so it is now a plain 316 × 182 × 4 mm plate with R8 corners. The pads were re-mated to the plate planes and did not move. The plate gained 0.73 g, and TOP-ASSY is now 11.2347 kg. Mate errors and interferences are unchanged.
+
+**Screw stack, as measured in CAD:**
+
+| Layer | Thickness |
+|---|---|
+| Latch keeper flange | 2.0 mm (Ø4.5 hole) |
+| Pad | 6.0 mm |
+
+An M4 × 8 pan head therefore ends exactly at the plate, with 0.0 mm of clearance. With the stubs gone, it would bottom on the bonded plate and load the bond.
+
+**Decision:** use M4 × 8 pan heads with one M4 flat washer (0.8 mm) under each head. That leaves 5.2 mm of thread engaged and 0.8 mm of tip clearance. Tap the pads all the way through before bonding.
+
+## 2026-12-02: d14, ballast bars resized to stock lead sheet
+
+**Change:** each bar is now cut from 1/4 in (6.35 mm) lead sheet, 1.750 × 3.625 in (44.45 × 92.1 mm). Before, it was 6.68 × 44.3 × 112 mm. The holes did not move, and the length came off the free (forward) end. I also gave the part a material at real lead density, 11.34 g/cm³ (SolidWorks "Pure Lead" is 11.0).
+
+**Result:**
+
+| | Before | After |
+|---|---|---|
+| Ballast, both bars | 0.72 kg | 0.58 kg (the post-adapter target) |
+| TOP-ASSY mass | 11.235 kg | 11.094 kg |
+| TOP-ASSY CG | — | 1.8 mm aft, 1.2 mm up |
+| Lead centroid | — | 10 mm aft |
+
+**Watch:** moving the lead centroid 10 mm aft undoes most of the earlier forward ballast shift. Check pitch trim at the pool test. Add trim mass at the front, or move the bracket holes forward in a later revision.
